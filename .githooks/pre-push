@@ -1,0 +1,16 @@
+#!/bin/bash
+# Checks every commit about to be uploaded, since anything in history is public too.
+set -uo pipefail
+remote="$1"
+root="$(git rev-parse --show-toplevel)"
+while read -r _ sha _ _; do
+  [[ "$sha" =~ ^0+$ ]] && continue
+  commits=$(git rev-list "$sha" --not --remotes="$remote") || exit 1
+  for commit in $commits; do
+    "$root/scripts/check-private.sh" "$commit" </dev/null || exit 1
+    if git show -s --format='%ae%n%ce' "$commit" | grep -qvE '@users\.noreply\.github\.com$'; then
+      echo "Blocked: commit ${commit:0:7} would publish a real email address. Use your GitHub noreply address." >&2
+      exit 1
+    fi
+  done
+done

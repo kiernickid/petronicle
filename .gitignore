@@ -1,0 +1,34 @@
+node_modules/
+.next/
+next-env.d.ts
+*.tsbuildinfo
+.DS_Store
+
+# Scratch files
+Untitled*
+
+# Keys and settings for one computer
+.env*
+.private-terms
+*.pem
+*.key
+*.p12
+id_*
+credentials*
+
+# Real medical records never belong in version control
+*.pdf
+*.png
+*.jpg
+*.jpeg
+*.webp
+*.heic
+*.dump
+*.sql.gz
+*.sqlite
+uploads/
+backups/
+postgres/
+
+# Mockups made from a real pet's records
+design/
